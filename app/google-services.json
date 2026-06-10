@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "518432682268",
+    "project_id": "resumeluca",
+    "storage_bucket": "resumeluca.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:518432682268:android:8d26bbef80e334d0600ad9",
+        "android_client_info": {
+          "package_name": "com.example.resumeluca"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDf_LmY62I19vtPEirXB0wA2iSpGpw2t3c"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
