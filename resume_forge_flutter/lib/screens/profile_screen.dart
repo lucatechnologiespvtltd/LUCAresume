@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+import '../features/auth_provider.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -9,7 +12,10 @@ class ProfileScreen extends StatelessWidget {
       appBar: AppBar(
         title: const Text('Profile'),
         actions: [
-          IconButton(onPressed: () {}, icon: const Icon(Icons.settings)),
+          IconButton(
+            onPressed: () => _showComingSoon(context),
+            icon: const Icon(Icons.settings),
+          ),
         ],
       ),
       body: SingleChildScrollView(
@@ -40,7 +46,7 @@ class ProfileScreen extends StatelessWidget {
               child: SizedBox(
                 width: double.infinity,
                 child: TextButton.icon(
-                  onPressed: () {},
+                  onPressed: () => context.read<AuthProvider>().logout(),
                   icon: const Icon(Icons.logout, color: Colors.red),
                   label: const Text('Logout', style: TextStyle(color: Colors.red)),
                 ),
@@ -63,8 +69,14 @@ class ProfileScreen extends StatelessWidget {
       leading: Icon(icon),
       title: Text(title),
       trailing: const Icon(Icons.chevron_right, size: 20),
-      onTap: () {},
+      onTap: () => _showComingSoon(context),
       contentPadding: const EdgeInsets.symmetric(horizontal: 24),
+    );
+  }
+
+  void _showComingSoon(BuildContext context) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('This profile option is coming soon.')),
     );
   }
 }

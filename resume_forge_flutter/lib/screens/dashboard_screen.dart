@@ -1,5 +1,11 @@
 import 'package:flutter/material.dart';
 
+import '../models/resume_model.dart';
+import '../repositories/resume_repository.dart';
+import 'profile_screen.dart';
+import 'premium_upgrade_screen.dart';
+import 'resume_builder_screen.dart';
+
 class DashboardScreen extends StatelessWidget {
   const DashboardScreen({super.key});
 
@@ -10,9 +16,8 @@ class DashboardScreen extends StatelessWidget {
         title: const Text('ResumeForge'),
         actions: [
           IconButton(
-            onPressed: () {
-              // Quick access to profile
-            },
+            onPressed: () => Navigator.push(context,
+                MaterialPageRoute(builder: (_) => const ProfileScreen())),
             icon: const CircleAvatar(
               radius: 16,
               backgroundImage: NetworkImage('https://i.pravatar.cc/150?u=luca'),
@@ -39,7 +44,10 @@ class DashboardScreen extends StatelessWidget {
                       label: 'New Resume',
                       icon: Icons.add_box_rounded,
                       color: Theme.of(context).colorScheme.primary,
-                      onTap: () {},
+                      onTap: () => Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                              builder: (_) => const ResumeBuilderScreen())),
                     ),
                   ),
                   const SizedBox(width: 16),
@@ -49,7 +57,8 @@ class DashboardScreen extends StatelessWidget {
                       label: 'Import PDF',
                       icon: Icons.upload_file_rounded,
                       color: Theme.of(context).colorScheme.secondary,
-                      onTap: () {},
+                      onTap: () => _showMessage(
+                          context, 'Import PDF is not available yet.'),
                     ),
                   ),
                 ],
@@ -77,7 +86,8 @@ class DashboardScreen extends StatelessWidget {
         ),
       ),
       floatingActionButton: FloatingActionButton.extended(
-        onPressed: () {},
+        onPressed: () => Navigator.push(context,
+            MaterialPageRoute(builder: (_) => const ResumeBuilderScreen())),
         label: const Text('Create Resume'),
         icon: const Icon(Icons.edit_note_rounded),
       ),
@@ -89,7 +99,10 @@ class DashboardScreen extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
       decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.primaryContainer.withOpacity(0.3),
+        color: Theme.of(context)
+            .colorScheme
+            .primaryContainer
+            .withValues(alpha: 0.3),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -152,7 +165,7 @@ class DashboardScreen extends StatelessWidget {
         elevation: 0,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
-          side: BorderSide(color: Colors.amber.withOpacity(0.5)),
+          side: BorderSide(color: Colors.amber.withValues(alpha: 0.5)),
         ),
         color: Colors.amber.shade50,
         child: Padding(
@@ -183,7 +196,10 @@ class DashboardScreen extends StatelessWidget {
                 ),
               ),
               TextButton(
-                onPressed: () {},
+                onPressed: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (_) => const PremiumUpgradeScreen())),
                 child: const Text('Upgrade'),
               ),
             ],
@@ -194,60 +210,57 @@ class DashboardScreen extends StatelessWidget {
   }
 
   Widget _buildRecentResumesList(BuildContext context) {
-    final List<Map<String, String>> dummyResumes = [
-      {'title': 'Senior Developer', 'date': 'Edited 2h ago', 'score': '92'},
-      {'title': 'Product Manager', 'date': 'Edited yesterday', 'score': '85'},
-      {'title': 'UI/UX Designer', 'date': 'Edited 3 days ago', 'score': '78'},
-    ];
-
-    return ListView.builder(
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      itemCount: dummyResumes.length,
-      padding: const EdgeInsets.symmetric(horizontal: 16),
-      itemBuilder: (context, index) {
-        final resume = dummyResumes[index];
-        return Card(
-          margin: const EdgeInsets.only(bottom: 12),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
-            side: BorderSide(color: Theme.of(context).colorScheme.outlineVariant),
-          ),
-          elevation: 0,
-          child: ListTile(
-            leading: Container(
-              padding: const EdgeInsets.all(8),
-              decoration: BoxDecoration(
-                color: Theme.of(context).colorScheme.surfaceVariant,
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: const Icon(Icons.article_outlined),
-            ),
-            title: Text(resume['title']!),
-            subtitle: Text(resume['date']!),
-            trailing: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text(
-                  '${resume['score']}%',
-                  style: TextStyle(
-                    fontWeight: FontWeight.bold,
-                    color: _getScoreColor(int.parse(resume['score']!)),
+    return StreamBuilder<List<ResumeModel>>(
+      stream: ResumeRepository().watchResumes(),
+      builder: (context, snapshot) {
+        if (snapshot.hasError) {
+          return const Padding(
+            padding: EdgeInsets.all(16),
+            child: Text('Unable to load resumes. Please try again.'),
+          );
+        }
+        if (!snapshot.hasData) {
+          return const Center(child: CircularProgressIndicator());
+        }
+        final resumes = snapshot.data!;
+        if (resumes.isEmpty) {
+          return const Padding(
+            padding: EdgeInsets.all(16),
+            child: Text('No resumes yet. Create your first resume.'),
+          );
+        }
+        return ListView.builder(
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          itemCount: resumes.length,
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          itemBuilder: (context, index) {
+            final resume = resumes[index];
+            return Card(
+              margin: const EdgeInsets.only(bottom: 12),
+              child: ListTile(
+                leading: const Icon(Icons.article_outlined),
+                title: Text(
+                  resume.jobTitle.isEmpty ? 'Untitled Resume' : resume.jobTitle,
+                ),
+                subtitle: Text(resume.fullName),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => const ResumeBuilderScreen(),
                   ),
                 ),
-                const Text('ATS Score', style: TextStyle(fontSize: 10)),
-              ],
-            ),
-            onTap: () {},
-          ),
+              ),
+            );
+          },
         );
       },
     );
   }
 
-  Color _getScoreColor(int score) {
-    if (score >= 90) return Colors.green;
-    if (score >= 70) return Colors.orange;
-    return Colors.red;
+  void _showMessage(BuildContext context, String message) {
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(message)));
   }
 }

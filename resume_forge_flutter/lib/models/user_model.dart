@@ -1,3 +1,5 @@
+import 'package:firebase_auth/firebase_auth.dart';
+
 class UserModel {
   final String id;
   final String email;
@@ -16,7 +18,7 @@ class UserModel {
       id: user.uid,
       email: user.email ?? '',
       displayName: user.displayName,
-      photoUrl: user.photoUrl,
+      photoUrl: user is User ? user.photoURL : user.photoUrl,
     );
   }
 

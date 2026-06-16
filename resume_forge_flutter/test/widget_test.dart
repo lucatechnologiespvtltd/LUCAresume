@@ -1,30 +1,26 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:resume_forge/main.dart';
+import 'package:resume_forge/models/resume_model.dart';
+import 'package:resume_forge/widgets/resume_preview.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  testWidgets('Resume preview renders user data', (tester) async {
+    final resume = ResumeModel.empty().copyWith(
+      fullName: 'Luca Rossi',
+      jobTitle: 'Software Engineer',
+      email: 'luca@example.com',
+    );
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: ResumePreview(data: resume),
+        ),
+      ),
+    );
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
-
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    expect(find.text('LUCA ROSSI'), findsOneWidget);
+    expect(find.text('Software Engineer'), findsOneWidget);
+    expect(find.text('luca@example.com'), findsOneWidget);
   });
 }

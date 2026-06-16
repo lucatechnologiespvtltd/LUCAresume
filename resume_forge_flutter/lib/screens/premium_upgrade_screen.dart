@@ -74,7 +74,10 @@ class _PremiumUpgradeScreenState extends State<PremiumUpgradeScreen> {
       margin: const EdgeInsets.symmetric(horizontal: 24),
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.surfaceVariant.withOpacity(0.3),
+        color: Theme.of(context)
+            .colorScheme
+            .surfaceContainerHighest
+            .withValues(alpha: 0.3),
         borderRadius: BorderRadius.circular(20),
       ),
       child: const Column(
@@ -106,15 +109,19 @@ class _PremiumUpgradeScreenState extends State<PremiumUpgradeScreen> {
                   color: isSelected ? Colors.blueAccent : Colors.grey.shade300,
                   width: isSelected ? 2 : 1,
                 ),
-                color: isSelected ? Colors.blue.withOpacity(0.05) : Colors.white,
+                color: isSelected
+                    ? Colors.blue.withValues(alpha: 0.05)
+                    : Colors.white,
               ),
               child: Row(
                 children: [
-                  Radio<String>(
-                    value: plan['name']!,
-                    groupValue: _selectedPlan,
-                    onChanged: (val) => setState(() => _selectedPlan = val!),
+                  Icon(
+                    isSelected
+                        ? Icons.radio_button_checked
+                        : Icons.radio_button_off,
+                    color: isSelected ? Colors.blueAccent : Colors.grey,
                   ),
+                  const SizedBox(width: 12),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -146,7 +153,8 @@ class _PremiumUpgradeScreenState extends State<PremiumUpgradeScreen> {
                         ),
                         Text(
                           'Access all pro features',
-                          style: TextStyle(color: Colors.grey.shade600, fontSize: 12),
+                          style: TextStyle(
+                              color: Colors.grey.shade600, fontSize: 12),
                         ),
                       ],
                     ),
@@ -163,7 +171,8 @@ class _PremiumUpgradeScreenState extends State<PremiumUpgradeScreen> {
                       ),
                       Text(
                         plan['period']!,
-                        style: const TextStyle(color: Colors.grey, fontSize: 12),
+                        style:
+                            const TextStyle(color: Colors.grey, fontSize: 12),
                       ),
                     ],
                   ),
@@ -187,7 +196,8 @@ class _PremiumUpgradeScreenState extends State<PremiumUpgradeScreen> {
             // Logic for payment initialization
           },
           style: FilledButton.styleFrom(
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+            shape:
+                RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
           ),
           child: Text('Upgrade to Pro ($_selectedPlan)'),
         ),

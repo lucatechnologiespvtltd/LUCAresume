@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 import '../services/auth_service.dart';
 import '../models/user_model.dart';
 
@@ -15,7 +14,7 @@ class AuthProvider extends ChangeNotifier {
   bool get isAuthenticated => _user != null;
 
   AuthProvider() {
-    _authService.userStream.listen((User? firebaseUser) {
+    _authService.userStream.listen((dynamic firebaseUser) {
       if (firebaseUser != null) {
         _user = UserModel.fromFirebase(firebaseUser);
       } else {
@@ -82,9 +81,9 @@ class AuthProvider extends ChangeNotifier {
     _setLoading(true);
     _setError(null);
     try {
-      final credential = await _authService.signInWithGoogle();
+      final success = await _authService.signInWithGoogle();
       _setLoading(false);
-      return credential != null;
+      return success;
     } catch (e) {
       _setError(e.toString());
       _setLoading(false);

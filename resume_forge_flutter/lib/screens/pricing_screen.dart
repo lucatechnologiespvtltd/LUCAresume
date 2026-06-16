@@ -15,7 +15,7 @@ class PricingScreen extends StatelessWidget {
           _buildPricingCard(
             context,
             'Free',
-            '$0',
+            '\$0',
             'Perfect for getting started',
             ['1 Resume', 'Standard Templates', 'Watermark on PDF'],
             false,
@@ -24,18 +24,28 @@ class PricingScreen extends StatelessWidget {
           _buildPricingCard(
             context,
             'Pro',
-            '$9.99',
+            '\$9.99',
             'Best for active job seekers',
-            ['Unlimited Resumes', 'All Premium Templates', 'No Watermarks', 'Priority Support'],
+            [
+              'Unlimited Resumes',
+              'All Premium Templates',
+              'No Watermarks',
+              'Priority Support'
+            ],
             true,
           ),
           const SizedBox(height: 16),
           _buildPricingCard(
             context,
             'Team',
-            '$29.99',
+            '\$29.99',
             'For small agencies',
-            ['Up to 5 Users', 'Shared Assets', 'Custom Branding', 'Dedicated Manager'],
+            [
+              'Up to 5 Users',
+              'Shared Assets',
+              'Custom Branding',
+              'Dedicated Manager'
+            ],
             false,
           ),
         ],
@@ -68,14 +78,18 @@ class PricingScreen extends StatelessWidget {
               Align(
                 alignment: Alignment.topRight,
                 child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
                   decoration: BoxDecoration(
                     color: Theme.of(context).primaryColor,
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: const Text(
                     'POPULAR',
-                    style: TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.bold),
+                    style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 10,
+                        fontWeight: FontWeight.bold),
                   ),
                 ),
               ),
@@ -109,12 +123,24 @@ class PricingScreen extends StatelessWidget {
             SizedBox(
               width: double.infinity,
               child: isPopular
-                  ? FilledButton(onPressed: () {}, child: const Text('Get Started'))
-                  : OutlinedButton(onPressed: () {}, child: const Text('Choose Plan')),
+                  ? FilledButton(
+                      onPressed: () => _showComingSoon(context),
+                      child: const Text('Get Started'),
+                    )
+                  : OutlinedButton(
+                      onPressed: () => _showComingSoon(context),
+                      child: const Text('Choose Plan'),
+                    ),
             ),
           ],
         ),
       ),
+    );
+  }
+
+  void _showComingSoon(BuildContext context) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('Payment setup is coming soon.')),
     );
   }
 }
